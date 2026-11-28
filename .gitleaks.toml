@@ -1,0 +1,12 @@
+# Secret scan configuration (gitleaks)
+[extend]
+useDefault = true
+
+# X-BRING-API-KEY is the fixed public client key of the Bring! web app, shared
+# by every client library. It is not a personal credential.
+[[allowlists]]
+description = "Public Bring! web app client key"
+targetRules = ["generic-api-key"]
+paths = ['''src/bring_mcp/bring_api\.py''']
+regexTarget = "line"
+regexes = ['''X-BRING-API-KEY''']
